@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#060a1e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atelier.Affiche – Posters d’art imprimés et livrés</title>
+<meta name="description" content="Posters d’art minimalistes, abstraits et nature. Papier mat 250 g, plusieurs formats, livraison soignée. Commandez en quelques clics.">
+<meta property="og:title" content="Atelier.Affiche – Posters d’art">
+<meta property="og:description" content="Des posters qui donnent du caractère à vos murs.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Atelier.Affiche","description":"Boutique de posters d’art"}</script>
+<style>
+:root{--bg:#060a1e;--surface:#0e1531;--text:#e8edff;--muted:#9eabd6;--accent:#22e1ff;--accent2:#8b5cff;--line:#1e2a5c;--btxt:#04102a;--g1:rgba(139,92,255,.28);--g2:rgba(34,225,255,.16);--grid:rgba(130,160,255,.05);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#f2f5ff;--surface:#fff;--text:#0b1230;--muted:#525d88;--accent:#0b7bd6;--accent2:#6a3df0;--line:#d8dff4;--btxt:#fff;--g1:rgba(106,61,240,.10);--g2:rgba(11,123,214,.10);--grid:rgba(11,18,48,.04);color-scheme:light}
+
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.6 Georgia,"Times New Roman",serif}
+h1,h2,h3{line-height:1.15;margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sk{position:absolute;left:-999px;background:var(--text);color:var(--bg);padding:8px 14px;z-index:99}
+.sk:focus{left:8px;top:8px}
+.ui{font-family:system-ui,-apple-system,sans-serif}
+.wrap{padding:0 5vw;max-width:1200px;margin:0 auto}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.bar{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.logo{font-size:1.25rem;font-weight:700;text-decoration:none}
+.logo span{color:var(--accent)}
+nav{display:none;position:absolute;top:62px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 5vw 16px}
+nav.open{display:block}
+nav a{display:block;padding:12px 0;text-decoration:none;font-family:system-ui,sans-serif}
+nav a:hover{color:var(--accent)}
+.tools{display:flex;gap:8px;align-items:center}
+.btn{background:var(--accent);color:#fff;border:0;padding:11px 22px;border-radius:99px;text-decoration:none;display:inline-block;font-family:system-ui,sans-serif;transition:transform .2s,opacity .2s}
+.btn:hover{transform:translateY(-2px);opacity:.92}
+.ic{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-family:system-ui,sans-serif;font-size:.9rem;transition:border-color .2s}
+.ic:hover{border-color:var(--accent)}
+@media(min-width:760px){nav{display:flex!important;position:static;border:0;padding:0;gap:26px}nav a{padding:0}#bg{display:none}}
+.hero{padding:9vh 0 6vh}
+.hero h1{font-size:clamp(2.1rem,7vw,3.8rem);max-width:760px;margin-bottom:16px}
+.hero p{color:var(--muted);font-size:1.1rem;max-width:520px;margin:0 0 24px}
+.sec{padding:42px 0}
+.sec h2{font-size:1.8rem;margin-bottom:18px}
+.tb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{border:1px solid var(--line);background:var(--surface);padding:8px 15px;border-radius:99px;font-family:system-ui,sans-serif;font-size:.85rem;transition:all .2s}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-family:system-ui,sans-serif;font-size:1rem}
+#q{max-width:260px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:24px}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(0,0,0,.14)}
+.art{aspect-ratio:3/4;width:100%;display:block;box-shadow:0 6px 16px rgba(0,0,0,.16)}
+.card h3{font-size:1rem;margin:12px 0 2px}
+.cat{color:var(--muted);font:.78rem system-ui,sans-serif;margin:0 0 8px}
+.row{display:flex;gap:6px;align-items:center;margin-top:auto}
+.row select{padding:7px;font-size:.8rem}
+.pr{font:700 .95rem system-ui,sans-serif;white-space:nowrap}
+.add{width:100%;margin-top:8px;border-radius:8px;padding:10px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+.perks,.revs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px}
+.box b{display:block;font-family:system-ui,sans-serif;margin-bottom:4px}
+.box p{margin:0;color:var(--muted);font-size:.92rem}
+.stars{color:var(--accent);letter-spacing:2px}
+form.ct{display:grid;gap:10px;max-width:520px}
+label{font:.85rem system-ui,sans-serif;color:var(--muted)}
+.soc{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font:.85rem system-ui,sans-serif}
+footer a{margin-right:16px}
+.legal{padding:40px 0;max-width:720px}
+.legal h1{margin-bottom:16px}
+.legal p{color:var(--muted)}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--surface);border-left:1px solid var(--line);transform:translateX(105%);visibility:hidden;transition:transform .25s,visibility .25s;z-index:20;display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));font-family:system-ui,sans-serif}
+#drawer.open{transform:none;visibility:visible}
+#items{flex:none;max-height:26vh;overflow:auto}#drawer{overflow-y:auto}
+.it{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.it small{color:var(--muted)}
+.qty button{width:28px;height:28px;border:1px solid var(--line);background:var(--bg);border-radius:50%}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem;padding:12px 0}
+.msg{border:1px solid var(--accent);border-radius:8px;padding:10px;font-size:.9rem;margin-top:10px}
+#ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:520px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;z-index:30;font:.88rem system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+#ck button{margin-top:8px}
+.pl{text-decoration:none;display:block;color:inherit}
+.pg{display:grid;gap:24px;margin-top:8px}
+@media(min-width:760px){.pg{grid-template-columns:1fr 1fr;gap:44px}}
+.big{font-size:1.7rem;margin:6px 0}
+.stk{font:700 .9rem system-ui,sans-serif;margin:4px 0 14px}
+.stk.ok{color:#2f9e5b}.stk.limite{color:#d9822b}
+.inf{display:grid;grid-template-columns:105px 1fr;gap:8px 12px;margin:18px 0;font:.9rem system-ui,sans-serif}
+.inf dt{color:var(--muted)}.inf dd{margin:0}
+.bt{display:flex;gap:10px;flex-wrap:wrap}
+#pd label{display:block;margin-top:8px}
+.rd{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 10px}
+.rd label{display:flex;align-items:center;gap:6px;color:var(--text)}
+.rd input{width:auto}
+body{overflow-x:hidden}
+.btn,.ic,.chip{min-height:44px}.btn{display:inline-flex;align-items:center;justify-content:center}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--text);border:1.5px solid var(--text)}
+.bar{transition:height .3s}header.sc .bar{height:52px}header.sc{box-shadow:0 4px 18px rgba(0,0,0,.08)}
+@media(max-width:380px){.logo{font-size:1.05rem}.ic{padding:8px 10px}}
+.qty button{width:36px;height:36px}
+.hero{display:grid;gap:10px;align-items:center}
+@media(min-width:860px){.hero{grid-template-columns:1.1fr .9fr}}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.fl{position:relative;height:300px;max-width:420px;width:100%;margin:0 auto}
+.fp{position:absolute;width:42%;animation:flt 6s ease-in-out infinite}
+.fp .art{box-shadow:0 18px 34px rgba(0,0,0,.28)}
+.fp0{left:2%;top:40px;--r:-9deg;transform:rotate(-9deg)}
+.fp1{left:30%;top:0;--r:2deg;transform:rotate(2deg);animation-delay:-2s;z-index:2}
+.fp2{right:0;top:50px;--r:9deg;transform:rotate(9deg);animation-delay:-4s}
+@keyframes flt{50%{transform:rotate(var(--r)) translateY(-14px)}}
+@keyframes bp{40%{transform:scale(1.18)}}
+.ic.bp{animation:bp .4s}
+@keyframes fi{from{opacity:0;transform:translateY(12px)}}
+#pd:not([hidden]),#cz:not([hidden]),#lg:not([hidden]){animation:fi .5s}
+.hero h1,.hero p,.ctas{animation:fi .8s both}.hero p{animation-delay:.12s}.ctas{animation-delay:.24s}
+.im{display:block;overflow:hidden;border-radius:2px}
+.im .art{transition:transform .6s}.card:hover .im .art{transform:scale(1.06)}
+.cz h1{font-size:2rem;margin:8px 0}.cz .sub{color:var(--muted);margin:0 0 20px}
+@media(min-width:760px){.pv,#pd .pg>div:first-child{position:sticky;top:84px;align-self:start}}
+.wall{background:linear-gradient(#efe8dc,#ddd3c4);border-radius:12px;padding:30px 0}
+.frm{aspect-ratio:3/4;margin:0 auto;background:#fff;transition:width .5s,border-color .4s;box-shadow:0 18px 36px rgba(0,0,0,.3);border:0 solid transparent}
+.frm .art{box-shadow:none}
+.f1{border:9px solid #151515}.f2{border:9px solid #b98b5e}.f3{border:9px solid #f6f6f6}
+.ctl h3{margin:24px 0 10px;font-size:1.1rem}.ctl h3:first-child{margin-top:0}
+.ctl label{display:block}.ctl .rd label{display:flex}
+.n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font:700 .85rem system-ui;margin-right:8px}
+.th2{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tb2{padding:3px;border:2px solid transparent;background:none;border-radius:6px}
+.tb2[aria-pressed=true]{border-color:var(--accent)}
+.sw{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.swb{width:44px;height:44px;border-radius:50%;border:2px solid var(--line)}
+.swb[aria-pressed=true],.swo[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+body,h1,h2,h3{font-family:"Space Grotesk",system-ui,-apple-system,sans-serif}
+body{background:radial-gradient(800px 500px at 85% -5%,var(--g1),transparent) no-repeat,radial-gradient(700px 420px at -5% 8%,var(--g2),transparent) no-repeat,linear-gradient(var(--grid) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/48px 48px,var(--bg)}
+header{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.logo{text-transform:uppercase;letter-spacing:.14em;font-size:1.05rem}
+.logo span{color:var(--accent);text-shadow:0 0 14px var(--accent)}
+.btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--btxt);font-weight:700}
+.btn:hover{box-shadow:0 0 24px color-mix(in srgb,var(--accent) 55%,transparent);opacity:1}
+.btn.ghost{background:transparent;color:var(--text);border:1.5px solid var(--accent)}
+.hero h1{background:linear-gradient(90deg,var(--text) 30%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:color-mix(in srgb,var(--surface) 88%,transparent)}
+.card:hover{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 14px 36px color-mix(in srgb,var(--accent) 22%,transparent)}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--btxt);border-color:var(--accent)}
+.ic:hover,.chip:hover{border-color:var(--accent)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.n{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--btxt)}
+.wall{background:linear-gradient(160deg,#18225a,#0a0f2e)}
+.fp .art{box-shadow:0 18px 40px color-mix(in srgb,var(--accent) 30%,transparent)}
+#home.shop>section:not(#boutique){display:none}
+#home:not(.shop) #boutique{display:none}
+#home.shop #boutique{animation:fi .5s}
+</style>
+</head>
+<body>
+<a class="sk" href="#main">Aller au contenu</a>
+<header>
+ <div class="wrap bar">
+  <a class="logo" href="#">Atelier<span>.</span>Affiche</a>
+  <nav id="nav" aria-label="Menu principal">
+   <a href="#boutique">Boutique</a><a href="#personnaliser">Personnaliser</a><a href="#avis">Avis</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="tools">
+   <button class="ic" id="th" aria-label="Changer le thème clair ou sombre">◐</button>
+   <button class="ic" id="cb" aria-label="Ouvrir le panier">Panier (<span id="cnt">0</span>)</button>
+   <button class="ic" id="bg" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+  </div>
+ </div>
+</header>
+
+<main id="main">
+<div id="home">
+ <section class="wrap hero">
+  <div><h1>Des posters qui donnent du caractère à vos murs.</h1>
+  <p>Choisissez un design ou créez le vôtre avec aperçu en direct. Impression sur papier mat 250 g, livrée roulée et protégée.</p>
+  <div class="ctas"><a class="btn" href="#boutique">Voir la collection</a><a class="btn ghost" href="#personnaliser">Créer mon poster</a></div></div>
+  <div class="fl" id="fl" aria-hidden="true"></div>
+ </section>
+
+ <section class="wrap sec" id="boutique">
+  <h2>La collection</h2>
+  <div class="tb">
+   <div id="filters" class="tb" style="margin:0" role="group" aria-label="Catégories"></div>
+   <label for="q" class="sr" style="position:absolute;left:-999px">Rechercher un poster</label>
+   <input id="q" type="search" placeholder="Rechercher un poster…">
+  </div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+ </section>
+
+ <section class="wrap sec" id="comment">
+  <h2>Comment ça marche</h2>
+  <div class="perks">
+   <div class="box rv"><b>1. Choisissez</b><p>Un poster de la collection ou votre propre photo.</p></div>
+   <div class="box rv"><b>2. Personnalisez</b><p>Couleurs, texte, taille et cadre, avec aperçu en direct.</p></div>
+   <div class="box rv"><b>3. Commandez</b><p>Votre commande arrive sur notre WhatsApp, on la confirme avec vous.</p></div>
+  </div>
+ </section>
+ <section class="wrap sec">
+  <div class="perks">
+   <div class="box rv"><b>Impression premium</b><p>Papier mat 250 g et encres longue durée.</p></div>
+   <div class="box rv"><b>Livraison soignée</b><p>Expédié roulé dans un tube rigide.</p></div>
+   <div class="box rv"><b>Satisfait ou remboursé</b><p>14 jours pour changer d’avis.</p></div>
+  </div>
+ </section>
+
+ <section class="wrap sec" id="avis">
+  <h2>Ils ont craqué</h2>
+  <div class="revs">
+   <div class="box rv"><div class="stars" aria-label="5 étoiles sur 5">★★★★★</div><p>Qualité superbe, les couleurs sont exactement comme sur le site.</p><p><b>Sarah (exemple)</b></p></div>
+   <div class="box rv"><div class="stars" aria-label="5 étoiles sur 5">★★★★★</div><p>Reçu rapidement et bien emballé. Je recommande.</p><p><b>Karim (exemple)</b></p></div>
+   <div class="box rv"><div class="stars" aria-label="4 étoiles sur 5">★★★★☆</div><p>Très beau rendu au salon, le grand format est top.</p><p><b>Lina (exemple)</b></p></div>
+  </div>
+ </section>
+
+ <section class="wrap sec" id="contact">
+  <h2>Une question ?</h2>
+  <form class="ct" id="cf">
+   <div><label for="cn">Votre nom</label><input id="cn" required autocomplete="name"></div>
+   <div><label for="cm">Votre message</label><textarea id="cm" rows="4" required></textarea></div>
+   <button class="btn" type="submit">Envoyer par WhatsApp</button>
+  </form>
+  <div class="soc">
+   <a class="ic" href="#" id="wa">WhatsApp</a>
+   <a class="ic" href="#" rel="noopener">Instagram</a>
+   <a class="ic" href="#" rel="noopener">Facebook</a>
+  </div>
+ </section>
+</div>
+
+<section class="wrap legal" id="lg" hidden></section>
+<section class="wrap sec" id="pd" hidden></section>
+<section class="wrap sec cz" id="cz" hidden></section>
+</main>
+
+<footer><div class="wrap">
+ <a href="#mentions">Mentions légales</a><a href="#confidentialite">Confidentialité</a><a href="#cookies">Cookies</a>
+ <p>© 2026 Atelier.Affiche</p>
+</div></footer>
+
+<aside id="drawer" aria-label="Panier">
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+  <h2 style="margin:0">Votre panier</h2>
+  <button class="ic" id="cx">Fermer</button>
+ </div>
+ <div id="items"></div>
+ <div class="tot"><span>Total</span><span id="tot">0</span></div>
+ <label for="nm">Nom</label><input id="nm" autocomplete="family-name">
+ <label for="pn" style="margin-top:6px">Prénom</label><input id="pn" autocomplete="given-name">
+ <label for="tl" style="margin-top:6px">Téléphone</label><input id="tl" type="tel" autocomplete="tel">
+ <label style="margin-top:6px">Mode de livraison</label>
+ <div class="rd"><label><input type="radio" name="lv" value="d" checked> À domicile</label><label><input type="radio" name="lv" value="b"> Bureau de livraison</label></div>
+ <label for="wl">Wilaya</label><select id="wl"></select>
+ <div id="vw"><label for="vl" style="margin-top:6px">Ville / commune</label><input id="vl" autocomplete="address-level2"></div>
+ <button class="btn add" id="ord">Commander par WhatsApp</button>
+ <div id="ok" role="status"></div>
+</aside>
+
+<div id="ck" hidden>Ce site n’utilise que des cookies essentiels, sans suivi publicitaire. <a href="#cookies">En savoir plus</a><br><button class="btn" id="ckb">OK</button></div>
+
+<script>
+var CUR="€",WA="213541484439"; /* numéro WhatsApp, format international sans + */
+var SZ=[{n:"A3 (30×42 cm)",m:1},{n:"A2 (42×59 cm)",m:1.6},{n:"50×70 cm",m:2.1}];
+var P=[
+{id:1,t:"Ciel du Japon",c:"Anime",p:20,k:["#ffd6e0","#e63946","#1d3557"],s:"torii"},
+{id:2,t:"Nuit Néon",c:"Anime",p:21,k:["#1a1a40","#ff5d8f","#ffd6e0"],s:"moon"},
+{id:3,t:"Route de Nuit",c:"Voiture",p:22,k:["#0b132b","#e63946","#f1faee"],s:"car"},
+{id:4,t:"Sportive Rétro",c:"Voiture",p:22,k:["#ffe8d6","#2a9d8f","#264653"],s:"car"},
+{id:5,t:"Mic Drop",c:"Rap",p:21,k:["#1b1b1b","#ffbe0b","#fb5607"],s:"mic"},
+{id:6,t:"Vinyle d'Or",c:"Rap",p:21,k:["#2b2d42","#ef233c","#edf2f4"],s:"vinyl"},
+{id:7,t:"Pop Explosion",c:"Pop",p:20,k:["#ff006e","#ffbe0b","#3a86ff"],s:"shapes"},
+{id:8,t:"Pop Soleil",c:"Pop",p:20,k:["#8338ec","#ff006e","#ffbe0b"],s:"sun"},
+{id:9,t:"Désert Doré",c:"Voyage",p:21,k:["#fcd5ce","#e07a5f","#81b29a"],s:"mount"},
+{id:10,t:"Horizon Marin",c:"Voyage",p:21,k:["#fefae0","#0077b6","#90e0ef"],s:"wave"},
+{id:11,t:"Terrain",c:"Football",p:21,k:["#2d6a4f","#52b788","#ffffff"],s:"pitch"},
+{id:12,t:"Le But",c:"Football",p:22,k:["#1b4332","#ffffff","#74c69d"],s:"ball"}];
+var LG={
+mentions:["Mentions légales","Éditeur : [votre nom ou raison sociale], [adresse], [e-mail / téléphone]. Hébergeur : [nom et adresse de l’hébergeur]. Directeur de publication : [nom]."],
+confidentialite:["Politique de confidentialité","Nous collectons uniquement le nom, l’adresse et le contact nécessaires au traitement de votre commande. Ces données ne sont ni revendues ni partagées hors livraison et paiement. Vous pouvez demander leur accès, rectification ou suppression à [votre e-mail]."],
+cookies:["Cookies","Ce site utilise uniquement un stockage technique pour mémoriser votre choix d’information sur les cookies. Aucun cookie publicitaire ni outil de suivi n’est utilisé."]};
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function art(p){var a=p.k[0],b=p.k[1],c=p.k[2],g="",i;
+if(p.s=="sun")g='<circle cx="150" cy="190" r="70" fill="'+b+'"/><rect y="250" width="300" height="150" fill="'+c+'"/>';
+if(p.s=="wave")for(i=0;i<6;i++)g+='<path d="M0 '+(120+i*45)+' Q75 '+(80+i*45)+' 150 '+(120+i*45)+' T300 '+(120+i*45)+' V400 H0Z" fill="'+(i%2?b:c)+'" opacity="'+(.5+i*.1)+'"/>';
+if(p.s=="mount")g='<circle cx="220" cy="90" r="30" fill="'+c+'"/><path d="M0 330 L90 160 L160 270 L220 190 L300 330 V400 H0Z" fill="'+b+'"/>';
+if(p.s=="shapes")g='<circle cx="100" cy="130" r="60" fill="'+b+'"/><rect x="140" y="190" width="120" height="120" fill="'+c+'"/><path d="M40 360 L110 250 L180 360Z" fill="#fff" opacity=".7"/>';
+if(p.s=="moon")g='<circle cx="150" cy="170" r="85" fill="'+b+'"/><circle cx="185" cy="150" r="78" fill="'+a+'"/><circle cx="60" cy="60" r="3" fill="'+c+'"/><circle cx="240" cy="70" r="2" fill="'+c+'"/>';
+if(p.s=="arch")g='<path d="M50 340 V200 A100 100 0 0 1 250 200 V340Z" fill="'+b+'"/><path d="M95 340 V210 A55 55 0 0 1 205 210 V340Z" fill="'+c+'"/>';
+if(p.s=="torii")g='<circle cx="150" cy="150" r="70" fill="'+b+'"/><rect x="65" y="200" width="170" height="14" fill="'+c+'"/><rect x="85" y="232" width="130" height="8" fill="'+c+'"/><rect x="100" y="214" width="12" height="130" fill="'+c+'"/><rect x="188" y="214" width="12" height="130" fill="'+c+'"/>';
+if(p.s=="car")g='<rect y="120" width="300" height="6" fill="'+c+'"/><path d="M45 290 L75 240 Q150 205 225 240 L257 290Z" fill="'+b+'"/><rect x="30" y="285" width="240" height="32" rx="12" fill="'+b+'"/><circle cx="85" cy="320" r="24" fill="'+a+'"/><circle cx="215" cy="320" r="24" fill="'+a+'"/><circle cx="85" cy="320" r="10" fill="'+c+'"/><circle cx="215" cy="320" r="10" fill="'+c+'"/>';
+if(p.s=="mic")g='<rect x="120" y="80" width="60" height="110" rx="30" fill="'+b+'"/><path d="M90 160 Q90 240 150 240 Q210 240 210 160" fill="none" stroke="'+c+'" stroke-width="10"/><rect x="145" y="240" width="10" height="70" fill="'+c+'"/><rect x="105" y="310" width="90" height="10" rx="5" fill="'+c+'"/>';
+if(p.s=="vinyl")g='<circle cx="150" cy="190" r="110" fill="'+b+'"/><circle cx="150" cy="190" r="85" fill="none" stroke="'+a+'" stroke-width="2"/><circle cx="150" cy="190" r="65" fill="none" stroke="'+a+'" stroke-width="2"/><circle cx="150" cy="190" r="40" fill="'+c+'"/><circle cx="150" cy="190" r="6" fill="'+a+'"/>';
+if(p.s=="pitch")g='<rect x="30" y="60" width="240" height="280" fill="none" stroke="'+c+'" stroke-width="4"/><line x1="30" y1="200" x2="270" y2="200" stroke="'+c+'" stroke-width="4"/><circle cx="150" cy="200" r="50" fill="none" stroke="'+c+'" stroke-width="4"/><circle cx="150" cy="200" r="20" fill="'+b+'"/>';
+if(p.s=="ball")g='<circle cx="150" cy="190" r="95" fill="'+b+'"/><path d="M150 140 L192 172 L176 220 L124 220 L108 172Z" fill="'+a+'"/><path d="M150 140 V95 M192 172 L235 158 M176 220 L205 258 M124 220 L95 258 M108 172 L65 158" stroke="'+a+'" stroke-width="5" fill="none"/>';
+return'<svg class="art" viewBox="0 0 300 400" role="img" aria-label="Poster '+p.t+', style '+p.c.toLowerCase()+'"><rect width="300" height="400" fill="'+a+'"/>'+g+'</svg>'}
+function pr(p,s){return Math.round(p.p*SZ[s].m)}
+var cart=[],cat="Tous",obs;
+function reveal(){var els=document.querySelectorAll(".rv:not(.in)");if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
+obs=obs||new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var T=e.target;T.classList.add("in");obs.unobserve(T);setTimeout(function(){T.style.transitionDelay="0ms"},1000)}})},{threshold:.1});els.forEach(function(e){obs.observe(e)})}
+function render(){
+var cs=["Tous"].concat(P.map(function(x){return x.c}).filter(function(v,i,a){return a.indexOf(v)==i}));
+$("filters").innerHTML=cs.map(function(c){return'<button class="chip" aria-pressed="'+(c==cat)+'" data-c="'+c+'">'+c+'</button>'}).join("");
+var q=$("q").value.toLowerCase().trim();
+var l=P.filter(function(p){return(cat=="Tous"||p.c==cat)&&p.t.toLowerCase().indexOf(q)>-1});
+$("grid").innerHTML=l.length?l.map(function(p,i){return'<a class="card pl rv" style="transition-delay:'+(i%4*70)+'ms" href="#produit-'+p.id+'"><span class="im">'+art(p)+'</span><h3>'+p.t+'</h3><p class="cat">'+p.c+' · dès '+pr(p,0)+' '+CUR+'</p></a>'}).join(""):'<div class="box" style="grid-column:1/-1;text-align:center"><b>Aucun poster trouvé'+(q?' pour « '+esc($("q").value.trim())+' »':'')+'.</b><p style="margin-bottom:14px">Vous ne trouvez pas ce que vous cherchez ? Écrivez-nous, on peut vous le proposer sur mesure.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('Bonjour, je cherche un poster'+(q?' : '+$("q").value.trim():'')+'.')+'">Nous contacter sur WhatsApp</a></div>';
+reveal()}
+function drawCart(){var t=0,n=0;
+$("items").innerHTML=cart.length?cart.map(function(x,i){var p=ref(x),l=unit(p,x.s,x.f||0)*x.q;t+=l;n+=x.q;return'<div class="it"><div><b>'+p.t+'</b>'+(x.cu?'<br><small>'+(x.cu.ph?"Votre photo":P[x.cu.d-1].t)+(x.cu.t?" · « "+esc(x.cu.t)+" »":"")+'</small>':'')+'<br><small>'+SZ[x.s].n+(x.f?' · '+FR[x.f].n:'')+'</small></div><div class="qty"><button data-q="'+i+'" data-d="-1" aria-label="Moins">−</button> '+x.q+' <button data-q="'+i+'" data-d="1" aria-label="Plus">+</button></div><b>'+l+' '+CUR+'</b></div>'}).join(""):'<p style="color:var(--muted)">Votre panier est vide.</p>';
+$("tot").textContent=t+" "+CUR;$("cnt").textContent=n}
+function dr(o){$("drawer").classList.toggle("open",o);if(o)$("cx").focus();else $("cb").focus()}
+function wa(txt){window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(txt),"_blank","noopener")}
+var STOCK={2:"limite",5:"limite",8:"limite",11:"limite"};
+var FR=[{n:"Sans cadre",a:0},{n:"Cadre noir",a:8},{n:"Cadre bois naturel",a:10},{n:"Cadre blanc",a:8}];
+var W="Adrar,Chlef,Laghouat,Oum El Bouaghi,Batna,Béjaïa,Biskra,Béchar,Blida,Bouira,Tamanrasset,Tébessa,Tlemcen,Tiaret,Tizi Ouzou,Alger,Djelfa,Jijel,Sétif,Saïda,Skikda,Sidi Bel Abbès,Annaba,Guelma,Constantine,Médéa,Mostaganem,M'Sila,Mascara,Ouargla,Oran,El Bayadh,Illizi,Bordj Bou Arréridj,Boumerdès,El Tarf,Tindouf,Tissemsilt,El Oued,Khenchela,Souk Ahras,Tipaza,Mila,Aïn Defla,Naâma,Aïn Témouchent,Ghardaïa,Relizane,El M'Ghair,El Meniaa,Ouled Djellal,Bordj Badji Mokhtar,Béni Abbès,Timimoun,Touggourt,Djanet,In Salah,In Guezzam".split(",");
+function unit(p,s,f){return pr(p,s)+Math.round(FR[f].a*SZ[s].m)}
+function addC(id,s,f){var e=cart.find(function(x){return x.id==id&&x.s==s&&(x.f||0)==f});if(e)e.q++;else cart.push({id:id,s:s,f:f,q:1});drawCart();bump()}
+function msg(t){$("ok").innerHTML='<div class="msg">'+t+'</div>'}
+function detail(p){
+var st=STOCK[p.id]||"ok",sim=P.filter(function(x){return x.c==p.c&&x.id!=p.id}).concat(P.filter(function(x){return x.c!=p.c})).slice(0,4);
+$("pd").innerHTML='<p><a href="#boutique">← Retour à la boutique</a></p><div class="pg"><div>'+art(p)+'</div><div><p class="cat">'+p.c+'</p><h1>'+p.t+'</h1><p class="pr big" id="dp"></p><p class="stk '+st+'">'+(st=="ok"?"● En stock":"● Stock limité, plus que quelques exemplaires")+'</p><label for="ds">Taille</label><select id="ds">'+SZ.map(function(z,i){return'<option value="'+i+'">'+z.n+'</option>'}).join("")+'</select><label for="df">Cadre</label><select id="df">'+FR.map(function(r,i){return'<option value="'+i+'">'+r.n+(r.a?' (dès +'+r.a+' '+CUR+')':'')+'</option>'}).join("")+'</select><dl class="inf" id="di"></dl><div class="bt"><button class="btn" id="dadd">Ajouter au panier</button><button class="btn" id="dbuy" style="background:var(--text);color:var(--bg)">Acheter maintenant</button><a class="btn ghost" href="#personnaliser" id="dcz">Personnaliser</a></div><p id="dm" role="status" class="cat"></p></div></div><h2 style="margin:36px 0 16px">Posters similaires</h2><div class="grid">'+sim.map(function(x){return'<a class="card pl" href="#produit-'+x.id+'">'+art(x)+'<h3>'+x.t+'</h3><p class="cat">'+x.c+' · dès '+pr(x,0)+' '+CUR+'</p></a>'}).join("")+'</div>';
+function up(){var s=+$("ds").value,f=+$("df").value;$("dp").textContent=unit(p,s,f)+" "+CUR;$("dm").textContent="";
+$("di").innerHTML='<dt>Dimensions</dt><dd>'+SZ[s].n+(f?' (cadre inclus : environ 2 cm en plus de chaque côté)':' (sans cadre)')+'</dd><dt>Papier</dt><dd>Mat 250 g, finition premium, encres pigmentées longue durée</dd><dt>Cadre</dt><dd>'+(f?FR[f].n+', vitre acrylique incluse, accroche prête à poser':'Poster livré roulé dans un tube rigide, sans cadre')+'</dd><dt>Disponibilité</dt><dd>'+(st=="ok"?"En stock":"Stock limité")+'</dd>'}
+$("ds").onchange=up;$("df").onchange=up;up();
+$("dadd").onclick=function(){addC(p.id,+$("ds").value,+$("df").value);$("dm").textContent="Ajouté au panier ✓"};
+$("dbuy").onclick=function(){addC(p.id,+$("ds").value,+$("df").value);dr(true)};$("dcz").onclick=function(){cu.d=p.id;cu.mode="i";zup()}}
+var CP=24,cu={d:1,pal:-1,t:"Mon titre",st:"Votre sous-titre",ft:0,tc:0,s:0,f:0,ph:null,mode:"i"};
+var PAL=[["#ffd6e0","#e63946","#1d3557"],["#0b132b","#e63946","#f1faee"],["#1b1b1b","#ffbe0b","#fb5607"],["#fefae0","#0077b6","#90e0ef"],["#2d6a4f","#52b788","#ffffff"],["#10002b","#e0aaff","#ffd166"],["#fcd5ce","#e07a5f","#81b29a"],["#264653","#e9c46a","#e76f51"]];
+var FNT=[["Élégant","Georgia,serif","normal"],["Moderne","system-ui,sans-serif","bold"],["Machine","'Courier New',monospace","normal"]],TC=["#ffffff","#111111","#ffd166"],TCN=["Blanc","Noir","Doré"];
+function ref(x){return x.cu?{t:"Poster personnalisé",p:x.cu.ph?CP:P[x.cu.d-1].p}:P[x.id-1]}
+function bump(){var b=$("cb");b.classList.remove("bp");void b.offsetWidth;b.classList.add("bp")}
+function txt(c,bg,o){var f=FNT[c.ft];if(!c.t&&!c.st)return"";return'<rect y="328" width="300" height="72" fill="'+bg+'" opacity="'+o+'"/>'+(c.t?'<text x="150" y="362" text-anchor="middle" font-size="24" font-family="'+f[1]+'" font-weight="'+f[2]+'" fill="'+TC[c.tc]+'">'+esc(c.t)+'</text>':'')+(c.st?'<text x="150" y="384" text-anchor="middle" font-size="11" letter-spacing="2" font-family="'+f[1]+'" fill="'+TC[c.tc]+'">'+esc(c.st)+'</text>':'')}
+function cuArt(c){var b=P[c.d-1],k=c.pal<0?b.k:PAL[c.pal];
+if(c.mode=="p"&&c.ph)return'<svg class="art" viewBox="0 0 300 400" role="img" aria-label="Aperçu de votre poster"><rect width="300" height="400" fill="#888"/><image href="'+c.ph+'" width="300" height="400" preserveAspectRatio="xMidYMid slice"/>'+txt(c,"#000",.45)+'</svg>';
+return art({t:"personnalisé",c:"sur mesure",k:k,s:b.s}).replace(/<\/svg>$/,txt(c,k[0],.88)+'</svg>')}
+function zup(){var ph=cu.mode=="p"&&cu.ph,base=ph?CP:P[cu.d-1].p;
+$("pvi").innerHTML=cuArt(cu);$("zp").textContent=unit({p:base},cu.s,cu.f)+" "+CUR;
+$("frm").style.width=[58,72,86][cu.s]+"%";$("frm").className="frm f"+cu.f;
+$("dim").textContent=SZ[cu.s].n+" · "+FR[cu.f].n;
+document.querySelector("input[name=md][value="+cu.mode+"]").checked=true;
+$("m-i").hidden=cu.mode=="p";$("m-p").hidden=cu.mode!="p";$("pw").hidden=cu.mode=="p";
+document.querySelectorAll(".tb2").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.d==cu.d)});
+document.querySelectorAll("[data-p]").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.p==cu.pal)});$("zm").textContent=""}
+function addCu(go){if(cu.mode=="p"&&!cu.ph){$("zm").textContent="Choisissez d’abord une photo.";return}
+cart.push({id:0,s:cu.s,f:cu.f,q:1,cu:{d:cu.d,pal:cu.pal<0?null:PAL[cu.pal],t:cu.t,st:cu.st,ft:cu.ft,tc:cu.tc,ph:cu.mode=="p"&&!!cu.ph}});drawCart();bump();if(go)dr(true);else $("zm").textContent="Ajouté au panier ✓"}
+function buildCz(){
+$("cz").innerHTML='<p><a href="#boutique">← Retour à la boutique</a></p><h1>Créez votre poster</h1><p class="sub">Choisissez, écrivez, regardez le résultat en direct.</p><div class="pg"><div class="pv"><div class="wall"><div class="frm" id="frm"><div id="pvi"></div></div></div><p class="cat" style="text-align:center;margin-top:10px" id="dim"></p></div><div class="ctl"><h3><span class="n">1</span>Votre image</h3><div class="rd"><label><input type="radio" name="md" value="i" checked> Illustration</label><label><input type="radio" name="md" value="p"> Ma photo</label></div><div id="m-i"><div class="th2">'+P.map(function(p){return'<button class="tb2" data-d="'+p.id+'" aria-label="'+p.t+'">'+art(p)+'</button>'}).join("")+'</div></div><div id="m-p" hidden><label for="zph">Choisissez une photo (JPG ou PNG)</label><input type="file" id="zph" accept="image/*"><p class="cat">Votre photo reste sur votre appareil. Après avoir commandé, envoyez-la nous sur WhatsApp en bonne qualité.</p></div><div id="pw"><h3><span class="n">2</span>Couleurs</h3><div class="sw"><button class="chip swo" data-p="-1">Original</button>'+PAL.map(function(k,i){return'<button class="swb" data-p="'+i+'" aria-label="Palette '+(i+1)+'" style="background:linear-gradient(90deg,'+k[0]+' 34%,'+k[1]+' 34% 67%,'+k[2]+' 67%)"></button>'}).join("")+'</div></div><h3><span class="n">3</span>Votre texte</h3><label for="zt">Titre</label><input id="zt" maxlength="22" value="Mon titre"><label for="zs" style="margin-top:8px">Sous-titre</label><input id="zs" maxlength="34" value="Votre sous-titre"><div class="two" style="margin-top:8px"><div><label for="zf">Police</label><select id="zf">'+FNT.map(function(f,i){return'<option value="'+i+'">'+f[0]+'</option>'}).join("")+'</select></div><div><label for="zc">Couleur du texte</label><select id="zc">'+TCN.map(function(c,i){return'<option value="'+i+'">'+c+'</option>'}).join("")+'</select></div></div><h3><span class="n">4</span>Format et cadre</h3><div class="two"><div><label for="zsz">Taille</label><select id="zsz">'+SZ.map(function(z,i){return'<option value="'+i+'">'+z.n+'</option>'}).join("")+'</select></div><div><label for="zfr">Cadre</label><select id="zfr">'+FR.map(function(r,i){return'<option value="'+i+'">'+r.n+'</option>'}).join("")+'</select></div></div><p class="pr big" id="zp" style="margin-top:18px"></p><div class="bt"><button class="btn" id="zadd">Ajouter au panier</button><button class="btn" id="zbuy" style="background:var(--text);color:var(--bg)">Commander</button></div><p class="cat" id="zm" role="status"></p></div></div>';
+var z=$("cz");
+z.addEventListener("click",function(e){var t=e.target.closest("[data-d],[data-p]");if(!t)return;if(t.dataset.d)cu.d=+t.dataset.d;if(t.dataset.p)cu.pal=+t.dataset.p;zup()});
+z.addEventListener("input",function(e){if(e.target.id=="zt")cu.t=e.target.value;if(e.target.id=="zs")cu.st=e.target.value;zup()});
+z.addEventListener("change",function(e){var i=e.target.id,v=e.target.value;if(i=="zf")cu.ft=+v;if(i=="zc")cu.tc=+v;if(i=="zsz")cu.s=+v;if(i=="zfr")cu.f=+v;if(e.target.name=="md")cu.mode=v;zup()});
+$("zph").onchange=function(){var fl=this.files[0];if(!fl)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,900/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=im.width*k;cv.height=im.height*k;cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);cu.ph=cv.toDataURL("image/jpeg",.85);zup()};im.src=r.result};r.readAsDataURL(fl)};
+$("zadd").onclick=function(){addCu(false)};$("zbuy").onclick=function(){addCu(true)};zup()}
+function route(){var h=location.hash.slice(1),l=LG[h],m=h.match(/^produit-(\d+)$/),p=m&&P[m[1]-1],cz=h=="personnaliser";
+$("home").hidden=!!(l||p||cz);$("home").classList.toggle("shop",h=="boutique");$("lg").hidden=!l;$("pd").hidden=!p;$("cz").hidden=!cz;
+if(l){$("lg").innerHTML="<h1>"+l[0]+"</h1><p>"+l[1]+"</p><p><a href=\"#\">← Retour à la boutique</a></p>";window.scrollTo(0,0);document.title=l[0]+" – Atelier.Affiche"}
+else if(cz){window.scrollTo(0,0);document.title="Créer mon poster – Atelier.Affiche"}
+else if(p){detail(p);window.scrollTo(0,0);document.title=p.t+" – Atelier.Affiche"}
+else{document.title="Atelier.Affiche – Posters d’art imprimés et livrés";var t=h&&$(h);if(t)t.scrollIntoView();else window.scrollTo(0,0)}}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-c],[data-a],[data-q]");
+if(t){if(t.dataset.c){cat=t.dataset.c;render()}
+if(t.dataset.a){addC(+t.dataset.a,+$("s"+t.dataset.a).value,0);dr(true)}
+if(t.dataset.q){var c=cart[+t.dataset.q];c.q+=+t.dataset.d;if(c.q<1)cart.splice(+t.dataset.q,1);drawCart()}}
+if(e.target.closest("#nav a")){$("nav").classList.remove("open");$("bg").setAttribute("aria-expanded","false")}});
+document.addEventListener("change",function(e){var u=e.target.dataset&&e.target.dataset.u;if(u)$("p"+u).textContent=pr(P[u-1],+e.target.value)+" "+CUR});
+document.addEventListener("keydown",function(e){if(e.key=="Escape")dr(false)});
+$("q").addEventListener("input",render);
+$("cb").onclick=function(){dr(true)};$("cx").onclick=function(){dr(false)};
+$("bg").onclick=function(){var o=$("nav").classList.toggle("open");this.setAttribute("aria-expanded",o)};
+$("th").onclick=function(){var r=document.documentElement;r.dataset.theme=r.dataset.theme=="light"?"dark":"light"};
+$("ord").onclick=function(){
+var nm=$("nm").value.trim(),pn=$("pn").value.trim(),tl=$("tl").value.trim(),d=document.querySelector("input[name=lv]:checked").value,wl=$("wl").value,vl=$("vl").value.trim();
+if(!cart.length){msg("Votre panier est vide.");return}
+if(!nm||!pn||!tl||!wl||(d=="d"&&!vl)){msg("Merci de remplir tous les champs demandés.");return}
+var t=0,m="Bonjour, je souhaite commander :\n";
+cart.forEach(function(x){var p=ref(x),l=unit(p,x.s,x.f||0)*x.q;t+=l;m+="- "+x.q+" × "+p.t+(x.cu?" ["+(x.cu.ph?"photo du client, à envoyer dans ce chat":P[x.cu.d-1].t)+(x.cu.t?", titre : "+x.cu.t:"")+(x.cu.st?", sous-titre : "+x.cu.st:"")+", police "+FNT[x.cu.ft][0]+", texte "+TCN[x.cu.tc]+(x.cu.pal?", palette perso":"")+"]":"")+" ("+SZ[x.s].n+(x.f?", "+FR[x.f].n:"")+") : "+l+" "+CUR+"\n"});
+m+="Total : "+t+" "+CUR+"\nNom : "+nm+"\nPrénom : "+pn+"\nTéléphone : "+tl+"\nLivraison : "+(d=="d"?"À domicile":"Bureau de livraison")+"\nWilaya : "+wl+(d=="d"?"\nVille : "+vl:"");
+wa(m);msg("Votre message de commande est prêt dans WhatsApp. Envoyez-le pour confirmer.")};
+$("cf").onsubmit=function(e){e.preventDefault();wa("Bonjour, je suis "+$("cn").value+". "+$("cm").value)};
+$("wa").href="https://wa.me/"+WA;
+try{if(!localStorage.getItem("ck"))$("ck").hidden=false}catch(x){$("ck").hidden=false}
+$("ckb").onclick=function(){$("ck").hidden=true;try{localStorage.setItem("ck","1")}catch(x){}};
+$("wl").innerHTML='<option value="">Choisir…</option>'+W.map(function(w,i){return'<option value="'+(i+1)+' - '+w+'">'+(i+1)+' - '+w+'</option>'}).join("");
+document.querySelectorAll("input[name=lv]").forEach(function(r){r.onchange=function(){$("vw").hidden=this.value=="b"}});
+buildCz();
+$("fl").innerHTML=[0,4,8].map(function(i,j){return'<div class="fp fp'+j+'">'+art(P[i])+'</div>'}).join("");
+window.addEventListener("scroll",function(){document.querySelector("header").classList.toggle("sc",scrollY>20)},{passive:true});
+window.addEventListener("hashchange",route);
+render();drawCart();route();reveal();
+</script>
+</body>
+</html>
